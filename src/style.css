@@ -1,0 +1,28 @@
+:root {
+  /* Colors */
+  --color-lavender-300: hsl(237, 18%, 59%);
+  --color-pink-100: hsl(345, 95%, 68%);
+  --color-white: hsl(0, 0%, 100%);
+  --color-slate-700: hsl(236, 21%, 26%);
+  --color-slate-800: hsl(235, 16%, 14%);
+  --color-slate-900: hsl(234, 17%, 12%);
+
+  /* Typography */
+  --font-family-base: "Red Hat Text", sans-serif;
+  --font-weight-bold: 700;
+  --font-size-body: 0.875rem; /* 14px */
+
+  /* Layout & Spacing */
+  --breakpoint-mobile: 375px;
+  --breakpoint-desktop: 1440px;
+  --card-radius: 0.5rem;
+  --card-gap: clamp(0.75rem, 2.2vw, 2rem);
+  --card-size: clamp(4.375rem, 11vw, 9.25rem);
+
+  /* Animation & Effects */
+  --flip-duration: 0.65s;
+  --flip-ease: cubic-bezier(0.37, 0.01, 0.63, 1);
+  --card-shadow: 0 10px 0 0 var(--color-slate-900);
+}
+
+
