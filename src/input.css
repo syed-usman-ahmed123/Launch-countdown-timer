@@ -20,7 +20,7 @@
     background-color: var(--color-slate-700);
     box-shadow: var(--shadow-card);
     perspective: 900px;
-    /* overflow: hidden; <-- yeh hata dein taake edge notches clip na hon */
+  
   }
 
   /* Center horizontal crease */
@@ -202,4 +202,23 @@
   .is-flipping .flip-flap-bottom {
     animation: none;
   }
+}
+
+.flip-half--bottom {
+  background: #43445c;
+}
+
+.flip-half--bottom .flip-digit {
+  color: hsl(345, 90%, 72%);
+}
+
+
+.flip-half--bottom,
+.flip-flap-bottom {
+  background-color: #43445c;
+}
+
+.flip-half--bottom .flip-digit,
+.flip-flap-bottom .flip-digit {
+  color: hsl(345, 90%, 72%);
 }

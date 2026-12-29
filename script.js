@@ -47,22 +47,28 @@ function flipUnit(name, nextVal) {
     return;
   }
 
-  // el.top.textContent = nextVal;
+  
+
   el.flapTop.textContent = currentVal;
   el.flapBottom.textContent = nextVal;
-
   el.card.classList.remove("is-flipping");
-  void el.card.offsetWidth; // reflow for clean re-trigger
+  void el.card.offsetWidth;
   el.card.classList.add("is-flipping");
 
+ 
   window.setTimeout(() => {
     el.top.textContent = nextVal;
+  }, 320);
+
+
+  window.setTimeout(() => {
     el.bottom.textContent = nextVal;
     el.flapTop.textContent = nextVal;
     el.flapBottom.textContent = nextVal;
     el.card.classList.remove("is-flipping");
     prevValues[name] = nextVal;
   }, 640);
+
 }
 
 function tick() {
