@@ -7,6 +7,199 @@
   --color-slate-700: hsl(236, 21%, 26%);
   --color-slate-800: hsl(235, 16%, 14%);
   --color-slate-900: hsl(234, 17%, 12%);
-
+  --shadow-card: 0 10px 0 0 hsl(234, 17%, 12%);
   --font-sans: "Red Hat Text", sans-serif;
+}
+
+@layer components {
+  .flip-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1.02;
+    border-radius: 0.5rem;
+    background-color: var(--color-slate-700);
+    box-shadow: var(--shadow-card);
+    perspective: 900px;
+    /* overflow: hidden; <-- yeh hata dein taake edge notches clip na hon */
+  }
+
+  /* Center horizontal crease */
+  .flip-card::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    height: 1px;
+    background-color: hsl(234, 17%, 12% / 0.55);
+    z-index: 20;
+    pointer-events: none;
+  }
+
+  /* Left & right edge notches */
+  .flip-card::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    height: 12px;
+    transform: translateY(-50%);
+    z-index: 30;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at left center, hsl(234, 17%, 12%) 0 6px, transparent 6.5px),
+      radial-gradient(circle at right center, hsl(234, 17%, 12%) 0 6px, transparent 6.5px);
+    background-repeat: no-repeat;
+    background-position: left center, right center;
+    background-size: 6px 12px, 6px 12px;
+  }
+
+  .flip-half {
+    position: absolute;
+    inset-inline: 0;
+    height: 50%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .flip-half--top {
+    top: 0;
+    align-items: flex-end;
+    background-color: hsl(235, 16%, 14% / 0.55);
+    z-index: 1;
+  }
+
+  .flip-half--bottom {
+    bottom: 0;
+    align-items: flex-start;
+    background-color: hsl(235, 16%, 14% / 0.55);
+    z-index: 1;
+  }
+
+  .flip-flap-top {
+    top: 0;
+    align-items: flex-end;
+    transform-origin: bottom center;
+    background-color: hsl(235, 16%, 14% / 0.55);
+    z-index: 10;
+  }
+
+  .flip-flap-bottom {
+    bottom: 0;
+    align-items: flex-start;
+    transform-origin: top center;
+    transform: rotateX(90deg);
+    background-color: hsl(235, 16%, 14% / 0.65);
+    z-index: 12;
+  }
+
+  .is-flipping .flip-flap-top {
+    animation: flipTop 0.32s ease-in forwards;
+  }
+
+  .is-flipping .flip-flap-bottom {
+    animation: flipBottom 0.32s 0.32s ease-out forwards;
+  }
+
+  .flip-half--top .flip-digit {
+    transform: translateY(50%);
+  }
+
+  .flip-half--bottom .flip-digit {
+    transform: translateY(-50%);
+  }
+
+  .flip-digit {
+    color: var(--color-pink-100);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    user-select: none;
+  }
+
+  /* Animated flap layers */
+  .flip-flap-top,
+  .flip-flap-bottom {
+    position: absolute;
+    inset-inline: 0;
+    height: 50%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    z-index: 15;
+  }
+
+  .flip-flap-top {
+    top: 0;
+    align-items: flex-end;
+    transform-origin: bottom center;
+    background-color: hsl(235, 16%, 14% / 0.55);
+  }
+
+  .flip-flap-top .flip-digit {
+    transform: translateY(50%);
+  }
+
+  .flip-flap-bottom {
+    bottom: 0;
+    align-items: flex-start;
+    transform-origin: top center;
+    transform: rotateX(90deg);
+    background-color: var(--color-slate-700);
+  }
+
+  .flip-flap-bottom .flip-digit {
+    transform: translateY(-50%);
+  }
+
+  .is-flipping .flip-flap-top {
+    animation: flipTop 0.32s ease-in forwards;
+  }
+
+  .is-flipping .flip-flap-bottom {
+    animation: flipBottom 0.32s 0.32s ease-out forwards;
+  }
+
+  .flip-half--bottom,
+  .flip-flap-bottom {
+    border-bottom-left-radius: 0.5rem;
+    border-bottom-right-radius: 0.5rem;
+  }
+
+  .flip-half--top,
+  .flip-flap-top {
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
+  }
+}
+
+@keyframes flipTop {
+  0% {
+    transform: rotateX(0deg);
+  }
+
+  100% {
+    transform: rotateX(-90deg);
+  }
+}
+
+@keyframes flipBottom {
+  0% {
+    transform: rotateX(90deg);
+  }
+
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .is-flipping .flip-flap-top,
+  .is-flipping .flip-flap-bottom {
+    animation: none;
+  }
 }
