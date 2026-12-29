@@ -23,13 +23,12 @@
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
     --tracking-wide: 0.025em;
-    --ease-in: cubic-bezier(0.4, 0, 1, 1);
-    --ease-out: cubic-bezier(0, 0, 0.2, 1);
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
     --color-lavender-300: hsl(237, 18%, 59%);
+    --color-bg-top: #211a29;
     --shadow-card: 0 10px 0 0 hsl(234, 17%, 12%);
   }
 }
@@ -242,12 +241,6 @@
   .max-h-\[28vh\] {
     max-height: 28vh;
   }
-  .min-h-\[1\] {
-    min-height: 1;
-  }
-  .min-h-\[10\] {
-    min-height: 10;
-  }
   .min-h-\[10vh\] {
     min-height: 10vh;
   }
@@ -268,15 +261,6 @@
   }
   .flex-1 {
     flex: 1;
-  }
-  .border-collapse {
-    border-collapse: collapse;
-  }
-  .transform {
-    transform: var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, );
-  }
-  .resize {
-    resize: both;
   }
   .grid-cols-4 {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -305,12 +289,8 @@
   .overflow-x-hidden {
     overflow-x: hidden;
   }
-  .border {
-    border-style: var(--tw-border-style);
-    border-width: 1px;
-  }
-  .bg-\[\#211A29\] {
-    background-color: #211A29;
+  .bg-bg-top {
+    background-color: var(--color-bg-top);
   }
   .bg-top {
     background-position: top;
@@ -360,9 +340,6 @@
   .text-\[14px\] {
     font-size: 14px;
   }
-  .text-\[length\:var\(--text-body\)\] {
-    font-size: var(--text-body);
-  }
   .font-bold {
     --tw-font-weight: var(--font-weight-bold);
     font-weight: var(--font-weight-bold);
@@ -398,9 +375,6 @@
   .no-underline {
     text-decoration-line: none;
   }
-  .underline {
-    text-decoration-line: underline;
-  }
   .outline {
     outline-style: var(--tw-outline-style);
     outline-width: 1px;
@@ -418,14 +392,6 @@
   .duration-200 {
     --tw-duration: 200ms;
     transition-duration: 200ms;
-  }
-  .ease-in {
-    --tw-ease: var(--ease-in);
-    transition-timing-function: var(--ease-in);
-  }
-  .ease-out {
-    --tw-ease: var(--ease-out);
-    transition-timing-function: var(--ease-out);
   }
   .select-none {
     -webkit-user-select: none;
@@ -537,7 +503,7 @@
   .flip-half--bottom {
     bottom: 0;
     align-items: flex-start;
-    background-color: hsl(235, 16%, 14% / 0.55);
+    background-color: #211a29;
     z-index: 1;
   }
   .flip-flap-top {
@@ -566,6 +532,7 @@
   }
   .flip-half--bottom .flip-digit {
     transform: translateY(-50%);
+    color: hsl(345, 90%, 72%);
   }
   .flip-digit {
     color: var(--color-pink-100);
@@ -584,30 +551,11 @@
     -webkit-backface-visibility: hidden;
     z-index: 15;
   }
-  .flip-flap-top {
-    top: 0;
-    align-items: flex-end;
-    transform-origin: bottom center;
-    background-color: hsl(235, 16%, 14% / 0.55);
-  }
   .flip-flap-top .flip-digit {
     transform: translateY(50%);
   }
-  .flip-flap-bottom {
-    bottom: 0;
-    align-items: flex-start;
-    transform-origin: top center;
-    transform: rotateX(90deg);
-    background-color: var(--color-slate-700);
-  }
   .flip-flap-bottom .flip-digit {
     transform: translateY(-50%);
-  }
-  .is-flipping .flip-flap-top {
-    animation: flipTop 0.32s ease-in forwards;
-  }
-  .is-flipping .flip-flap-bottom {
-    animation: flipBottom 0.32s 0.32s ease-out forwards;
   }
   .flip-half--bottom, .flip-flap-bottom {
     border-bottom-left-radius: 0.5rem;
@@ -639,42 +587,11 @@
     animation: none;
   }
 }
-.flip-half--bottom {
-  background: #43445c;
-}
-.flip-half--bottom .flip-digit {
-  color: hsl(345, 90%, 72%);
-}
 .flip-half--bottom, .flip-flap-bottom {
   background-color: #43445c;
 }
 .flip-half--bottom .flip-digit, .flip-flap-bottom .flip-digit {
   color: hsl(345, 90%, 72%);
-}
-@property --tw-rotate-x {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-rotate-y {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-rotate-z {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-skew-x {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-skew-y {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-border-style {
-  syntax: "*";
-  inherits: false;
-  initial-value: solid;
 }
 @property --tw-font-weight {
   syntax: "*";
@@ -693,24 +610,13 @@
   syntax: "*";
   inherits: false;
 }
-@property --tw-ease {
-  syntax: "*";
-  inherits: false;
-}
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
-      --tw-rotate-x: initial;
-      --tw-rotate-y: initial;
-      --tw-rotate-z: initial;
-      --tw-skew-x: initial;
-      --tw-skew-y: initial;
-      --tw-border-style: solid;
       --tw-font-weight: initial;
       --tw-tracking: initial;
       --tw-outline-style: solid;
       --tw-duration: initial;
-      --tw-ease: initial;
     }
   }
 }

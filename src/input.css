@@ -2,6 +2,9 @@
 
 @theme {
   --color-lavender-300: hsl(237, 18%, 59%);
+  --color-bg-top: #211a29;
+  --color-digit-down: hsl(345, 90%, 72%);
+  --color-card-down: #43445c;
   --color-pink-100: hsl(345, 95%, 68%);
   --color-white: hsl(0, 0%, 100%);
   --color-slate-700: hsl(236, 21%, 26%);
@@ -9,6 +12,7 @@
   --color-slate-900: hsl(234, 17%, 12%);
   --shadow-card: 0 10px 0 0 hsl(234, 17%, 12%);
   --font-sans: "Red Hat Text", sans-serif;
+  --ease-flip: cubic-bezier(0.37, 0.01, 0.63, 1);
 }
 
 @layer components {
@@ -20,7 +24,7 @@
     background-color: var(--color-slate-700);
     box-shadow: var(--shadow-card);
     perspective: 900px;
-  
+
   }
 
   /* Center horizontal crease */
@@ -74,7 +78,7 @@
   .flip-half--bottom {
     bottom: 0;
     align-items: flex-start;
-    background-color: hsl(235, 16%, 14% / 0.55);
+    background-color: #211a29;
     z-index: 1;
   }
 
@@ -109,6 +113,7 @@
 
   .flip-half--bottom .flip-digit {
     transform: translateY(-50%);
+    color: hsl(345, 90%, 72%)
   }
 
   .flip-digit {
@@ -132,35 +137,12 @@
     z-index: 15;
   }
 
-  .flip-flap-top {
-    top: 0;
-    align-items: flex-end;
-    transform-origin: bottom center;
-    background-color: hsl(235, 16%, 14% / 0.55);
-  }
-
   .flip-flap-top .flip-digit {
     transform: translateY(50%);
   }
 
-  .flip-flap-bottom {
-    bottom: 0;
-    align-items: flex-start;
-    transform-origin: top center;
-    transform: rotateX(90deg);
-    background-color: var(--color-slate-700);
-  }
-
   .flip-flap-bottom .flip-digit {
     transform: translateY(-50%);
-  }
-
-  .is-flipping .flip-flap-top {
-    animation: flipTop 0.32s ease-in forwards;
-  }
-
-  .is-flipping .flip-flap-bottom {
-    animation: flipBottom 0.32s 0.32s ease-out forwards;
   }
 
   .flip-half--bottom,
@@ -203,15 +185,6 @@
     animation: none;
   }
 }
-
-.flip-half--bottom {
-  background: #43445c;
-}
-
-.flip-half--bottom .flip-digit {
-  color: hsl(345, 90%, 72%);
-}
-
 
 .flip-half--bottom,
 .flip-flap-bottom {
