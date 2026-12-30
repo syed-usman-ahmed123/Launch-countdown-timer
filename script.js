@@ -38,6 +38,9 @@ function flipUnit(name, nextVal) {
   const currentVal = prevValues[name];
   if (currentVal === nextVal) return;
 
+  const srEl = el.card.parentElement?.querySelector(".sr-only");
+  if (srEl) srEl.textContent = nextVal;
+
   if (currentVal === undefined) {
     el.top.textContent = nextVal;
     el.bottom.textContent = nextVal;
@@ -47,24 +50,22 @@ function flipUnit(name, nextVal) {
     return;
   }
 
-  
-
   el.flapTop.textContent = currentVal;
   el.flapBottom.textContent = nextVal;
   el.card.classList.remove("is-flipping");
   void el.card.offsetWidth;
+  el.top.textContent = nextVal;
   el.card.classList.add("is-flipping");
 
- 
-  window.setTimeout(() => {
-    el.top.textContent = nextVal;
-  }, 320);
-
+  // window.setTimeout(() => {
+  //   // el.top.textContent = nextVal;
+  // }, 320);
 
   window.setTimeout(() => {
     el.bottom.textContent = nextVal;
     el.flapTop.textContent = nextVal;
     el.flapBottom.textContent = nextVal;
+    // el.top.textContent = nextVal;
     el.card.classList.remove("is-flipping");
     prevValues[name] = nextVal;
   }, 640);

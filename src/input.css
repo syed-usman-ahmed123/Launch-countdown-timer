@@ -34,7 +34,7 @@
     inset-inline: 0;
     top: 50%;
     height: 1px;
-    background-color: hsl(234, 17%, 12% / 0.55);
+    background-color: hsl(234 17% 12% / 0.55);
     z-index: 20;
     pointer-events: none;
   }
@@ -71,7 +71,7 @@
   .flip-half--top {
     top: 0;
     align-items: flex-end;
-    background-color: hsl(235, 16%, 14% / 0.55);
+    background-color: var(--color-slate-700);
     z-index: 1;
   }
 
@@ -86,7 +86,7 @@
     top: 0;
     align-items: flex-end;
     transform-origin: bottom center;
-    background-color: hsl(235, 16%, 14% / 0.55);
+    background-color: var(--color-slate-700);
     z-index: 10;
   }
 
@@ -95,7 +95,7 @@
     align-items: flex-start;
     transform-origin: top center;
     transform: rotateX(90deg);
-    background-color: hsl(235, 16%, 14% / 0.65);
+    background-color: hsl(235 16% 14% / 0.65);
     z-index: 12;
   }
 
